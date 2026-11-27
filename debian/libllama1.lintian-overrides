@@ -1,0 +1,2 @@
+libllama1: lacks-unversioned-link-to-shared-library
+libllama1: shared-library-lacks-version

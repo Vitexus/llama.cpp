@@ -2,6 +2,12 @@
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
+GGML_CUDA := $(shell command -v nvcc >/dev/null 2>&1 && echo ON || echo OFF)
+GGML_HIP := $(shell command -v hipcc >/dev/null 2>&1 && echo ON || echo OFF)
+GGML_OPENCL := $(shell pkg-config --exists OpenCL && command -v python3 >/dev/null 2>&1 && echo ON || echo OFF)
+GGML_VULKAN := $(shell pkg-config --exists vulkan && command -v glslc >/dev/null 2>&1 && echo ON || echo OFF)
+GGML_SYCL := $(shell command -v icpx >/dev/null 2>&1 && echo ON || echo OFF)
+
 %:
 	dh $@ --buildsystem=cmake
 
@@ -15,4 +21,9 @@ override_dh_auto_configure:
 		-DLLAMA_BUILD_TESTS=OFF \
 		-DLLAMA_BUILD_UI=OFF \
 		-DLLAMA_OPENSSL=ON \
-		-DGGML_CCACHE=OFF
+		-DGGML_CCACHE=OFF \
+		-DGGML_CUDA=$(GGML_CUDA) \
+		-DGGML_HIP=$(GGML_HIP) \
+		-DGGML_OPENCL=$(GGML_OPENCL) \
+		-DGGML_SYCL=$(GGML_SYCL) \
+		-DGGML_VULKAN=$(GGML_VULKAN)

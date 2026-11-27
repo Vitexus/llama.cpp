@@ -1,3 +1,5 @@
 Tests: smoke
-Depends: @
+Depends:
+ @,
+ libllama-dev,
 Restrictions: superficial

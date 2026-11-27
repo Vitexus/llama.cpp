@@ -7,7 +7,8 @@ Build-Depends:
  cmake,
  libssl-dev,
  ninja-build,
-Standards-Version: 4.7.0
+ pkgconf,
+Standards-Version: 4.7.2
 Homepage: https://github.com/ggml-org/llama.cpp
 Rules-Requires-Root: no
 Vcs-Git: https://github.com/Vitexus/llama.cpp.git
@@ -31,6 +32,7 @@ Architecture: any
 Multi-Arch: same
 Depends:
  libllama1 (= ${binary:Version}),
+ pkgconf,
  ${misc:Depends},
 Description: development files for llama.cpp
  llama.cpp provides portable inference of large language models in C/C++.
