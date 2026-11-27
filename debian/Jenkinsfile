@@ -13,6 +13,11 @@ String[] distributions = [
 			// 'ubuntu:resolute',
 ]
 
+String[] architectures = [
+			'amd64',
+			'arm64',
+]
+
 String vendor = 'vitexsoftware'
 //String distroFamily = ''
 
@@ -179,7 +184,7 @@ properties([
 ])
 
 def scmVars = [:]
-node('arm64') {
+node() {
     ansiColor('xterm') {
         stage('SCM Checkout') {
             // Run the one github.com checkout of this build on node-local disk,
@@ -203,24 +208,26 @@ String gitCommit = scmVars.GIT_COMMIT
 
 def branches = [:]
 distributions.each { distro ->
-    branches[distro] = {
-        def distroName = distro
-        println  "Dist:" + distroName
+    architectures.each { architecture ->
+        branches[distro + '-' + architecture] = {
+            def distroName = distro
+            def architectureName = architecture
+            println  "Dist:" + distroName + " Arch:" + architectureName
 
-        def dist = distroName.split(':')
-        def distroFamily = dist[0]
-        def distroCode = dist[1]
-        def buildImage = ''
-        def artifacts = []
-        def buildVer = ''
+            def dist = distroName.split(':')
+            def distroFamily = dist[0]
+            def distroCode = dist[1]
+            def buildImage = ''
+            def artifacts = []
+            def buildVer = ''
 
-        node('arm64') {
-            ansiColor('xterm') {
-                def root = nodeLocalRoot()
-                def buildId = localBuildId(distroCode)
-                def t = null
-                try {
-                    stage('Checkout ' + distroName) {
+            node(architectureName) {
+                ansiColor('xterm') {
+                    def root = nodeLocalRoot()
+                    def buildId = localBuildId(distroCode, architectureName)
+                    def t = null
+                    try {
+                        stage('Checkout ' + distroName + ' ' + architectureName) {
                         // Bare `git fetch origin` has no Jenkins SSH creds. If this
                         // node was not the SCM bootstrap node, seed its mirror from
                         // a credentialed checkout on local disk first.
@@ -235,7 +242,7 @@ distributions.each { distro ->
                             fi
                         """, returnStdout: true).trim()
                         if (needSeed == 'yes') {
-                            ws(bootstrapWs(root) + '-seed-' + distroCode) {
+                            ws(bootstrapWs(root) + '-seed-' + distroCode + '-' + architectureName) {
                                 def sv = checkout scm
                                 seedNodeMirror(root, sv.GIT_URL, sv.GIT_COMMIT, pwd())
                             }
@@ -244,7 +251,7 @@ distributions.each { distro ->
                         echo "Node-local build tree: ${t.tree} (node ${env.NODE_NAME})"
                         buildImage = docker.image(vendor + '/' + distro)
                     }
-                    stage('Build ' + distroName) {
+                        stage('Build ' + distroName + ' ' + architectureName) {
                         // -v mounts the node-local tree into the container; the
                         // shared NFS workspace is not used for building at all.
                         buildImage.inside('-v ' + t.base + ':' + t.base) {
@@ -295,7 +302,7 @@ distributions.each { distro ->
                         }
                     }
 
-                    stage('Test ' + distroName) {
+                        stage('Test ' + distroName + ' ' + architectureName) {
                         buildImage.inside('-v ' + t.base + ':' + t.base) {
                             dir(t.tree) {
                                 def debconf_debug = 0 //Set to "5" or "developer" to debug debconf
@@ -347,7 +354,7 @@ distributions.each { distro ->
                             }
                         }
                     }
-                    stage('Archive artifacts ' + distroName ) {
+                        stage('Archive artifacts ' + distroName + ' ' + architectureName) {
                         // archiveArtifacts can only reach files under $WORKSPACE,
                         // so stage them into a per-build subdirectory there. The
                         // subdirectory name carries job, build, distro, node and
@@ -381,13 +388,14 @@ distributions.each { distro ->
                             '''
                         }
                     }
-                } finally {
-                    stage('Cleanup ' + distroName) {
-                        sh '''
-                            rm -rf "/tmp/debhelper-build-''' + buildId + '''" || true
-                            rm -rf "/tmp/build-''' + buildId + '''" || true
-                        '''
-                        if (t) { localBuildTreeRelease(t) }
+                    } finally {
+                        stage('Cleanup ' + distroName + ' ' + architectureName) {
+                            sh '''
+                                rm -rf "/tmp/debhelper-build-''' + buildId + '''" || true
+                                rm -rf "/tmp/build-''' + buildId + '''" || true
+                            '''
+                            if (t) { localBuildTreeRelease(t) }
+                        }
                     }
                 }
             }
