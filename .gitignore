@@ -153,3 +153,15 @@ a.out.*
 
 AGENTS.local.md
 .pi/SYSTEM.md
+obj-x86_64-linux-gnu/
+debian/.debhelper/
+debian/libllama-dev/
+debian/libllama1/
+debian/llama.cpp/
+debian/libllama-dev.substvars
+debian/libllama1.substvars
+debian/llama.cpp.substvars
+debian/debhelper-build-stamp
+debian/files
+debian/tmp/
+

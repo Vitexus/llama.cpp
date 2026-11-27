@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+llama-cli --version
+llama-server --version
+test -f /usr/include/llama.h
+pkg-config --exists llama

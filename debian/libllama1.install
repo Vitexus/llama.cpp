@@ -1,0 +1,5 @@
+usr/lib/*/libllama.so.*
+usr/lib/*/libllama-common.so.*
+usr/lib/*/libmtmd.so.*
+usr/lib/*/libggml*.so.*
+usr/lib/*/lib*-impl.so

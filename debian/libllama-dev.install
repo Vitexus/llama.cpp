@@ -1,0 +1,7 @@
+usr/include/*
+usr/lib/*/cmake/*
+usr/lib/*/pkgconfig/*
+usr/lib/*/libllama.so
+usr/lib/*/libllama-common.so
+usr/lib/*/libmtmd.so
+usr/lib/*/libggml*.so

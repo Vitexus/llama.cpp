@@ -1,0 +1,7 @@
+llama.cpp (1.1.0~git20261127.0) trixie; urgency=medium
+
+  * Initial Debian 13 packaging.
+  * Build CPU and automatically available ggml backends as shared libraries.
+  * Split command-line tools, runtime libraries, and development files.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Fri, 27 Nov 2026 20:10:46 +0100
