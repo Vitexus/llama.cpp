@@ -1,1 +1,2 @@
 usr/bin/*
+debian/org.ggml.llamacpp.metainfo.xml usr/share/metainfo/

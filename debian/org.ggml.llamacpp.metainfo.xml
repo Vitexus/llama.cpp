@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>org.ggml.llamacpp</id>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>MIT</project_license>
+  <name>llama.cpp</name>
+  <summary>Run large language models locally</summary>
+  <description>
+    <p>llama.cpp provides local inference for large language and multimodal models with minimal setup and broad hardware support.</p>
+    <p>The package includes command-line tools for interactive inference, benchmarking, quantization, model inspection, and an OpenAI-compatible HTTP server. Model weights are not included.</p>
+  </description>
+  <url type="homepage">https://github.com/ggml-org/llama.cpp</url>
+  <developer id="org.ggml">
+    <name>ggml authors</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.1.0" date="2026-11-27"/>
+  </releases>
+  <provides>
+    <binary>llama-cli</binary>
+    <binary>llama-server</binary>
+    <binary>llama-bench</binary>
+    <binary>llama-quantize</binary>
+  </provides>
+</component>

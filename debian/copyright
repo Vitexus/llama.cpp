@@ -52,6 +52,10 @@ Files: debian/*
 Copyright: 2026 Vítězslav Dvořák <info@vitexsoftware.cz>
 License: Expat
 
+Files: debian/org.ggml.llamacpp.metainfo.xml
+Copyright: 2026 Vítězslav Dvořák <info@vitexsoftware.cz>
+License: FSFAP
+
 License: Expat
  Permission is hereby granted, free of charge, to any person obtaining a copy
  of this software and associated documentation files (the "Software"), to deal
@@ -116,3 +120,8 @@ License: OFL-1.1
  .
  On Debian systems, the complete text of the SIL Open Font License Version 1.1
  can be found in /usr/share/common-licenses/OFL-1.1.
+
+License: FSFAP
+ Copying and distribution of this file, with or without modification, are
+ permitted in any medium without royalty, provided the copyright notice and
+ this notice are preserved.
