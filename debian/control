@@ -8,6 +8,7 @@ Build-Depends:
  glslc,
  libssl-dev,
  libvulkan-dev,
+ spirv-headers,
  ninja-build,
  pkgconf,
 Standards-Version: 4.7.2
