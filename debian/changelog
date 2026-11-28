@@ -1,3 +1,12 @@
+llama.cpp (1.1.0~git20261127.0.2~trixie+vulkan1) trixie; urgency=medium
+
+  * Build-Depend on glslc and libvulkan-dev so the Vulkan backend
+    (GGML_VULKAN, auto-detected in debian/rules) is actually built;
+    previous builds were CPU-only.
+  * libllama1: Recommends mesa-vulkan-drivers | vulkan-icd.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Sat, 28 Nov 2026 14:27:36 +0100
+
 llama.cpp (1.1.0~git20261127.0) trixie; urgency=medium
 
   * Initial Debian 13 packaging.

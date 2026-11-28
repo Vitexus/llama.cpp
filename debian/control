@@ -5,7 +5,9 @@ Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
 Build-Depends:
  debhelper-compat (= 13),
  cmake,
+ glslc,
  libssl-dev,
+ libvulkan-dev,
  ninja-build,
  pkgconf,
 Standards-Version: 4.7.2
@@ -21,6 +23,8 @@ Multi-Arch: same
 Depends:
  ${misc:Depends},
  ${shlibs:Depends},
+Recommends:
+ mesa-vulkan-drivers | vulkan-icd,
 Description: shared libraries for llama.cpp
  llama.cpp provides portable inference of large language models in C/C++.
  .
